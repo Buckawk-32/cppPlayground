@@ -3,13 +3,13 @@
 ## Different types of Initilization:
 - Copy Init
     - `int x = 0;`
-    - Will narrow conversion (ie. int 4.5 -> 4)
+    - Will narrow conversion (ie. int 4.5 -> 4) during initializatio
 - Direct Init
     - `int x ( 0 );`
-    - Will narrow conversion (ie. int 4.5 -> 4)
+    - Will narrow conversion (ie. int 4.5 -> 4) during initialization
 - List Init
     - `int x { 0 };`
-    - Will *NOT* narrow conversion (ie. int 4.5 -> 4)
+    - Will *NOT* narrow conversion during initializatio
     - *Recommended to use this by C++ Experts*
 - Value Init
     - `int x { };`
@@ -72,6 +72,7 @@
     4. Nullary
 
 - Operators can be chained and has presedence and a return value
+
 
 # Project Ideas:
 - [ ]  Test different types of Inits and check their assembly
