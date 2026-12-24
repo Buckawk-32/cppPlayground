@@ -110,6 +110,30 @@
     - If they are `#include` into another file, they are in scope upto the end of the parent file
 
 ### Header Guards
+- With *Directives*, you can adhere to the One Definition Rule (ODR) without have to do major refactoring
+    - If 2 files grab from the same header, and 1 main.cpp calls both files
+        - Without header gaurds, the same function will be defined twice
+        - With header gaurds, the same function will only be defined once 
 
+    ```cpp
+    #ifndef SOME_UNIQUE_NAME_HERE
+    #define SOME_UNIQUE_NAME_HERE
+
+    // definitions and declaractions
+
+    #endif
+    ```
+
+- This way, when the first time the header file is called, the macro *SOME_UNIQUE_NAME_HERE* has not been defined
+    - Thus the declarations goes through
+    - On the second time, the declarations won't go through because the macro *SOME_UNIQUE_NAME_HERE* has already been defined
+        - Acting like a *header gaurd*
+    > [!TIP]
+    > Never define functions inside headers
+    >   When defined in headers, it will likely cause double inclusions between different code files
+    >       Confuses the Linker
+
+- `#pragma once` Basically ask for the compiler to *gaurd* our header once
+    - Doesn't detect when it is between mutliple code files
 
 # Project Ideas:
