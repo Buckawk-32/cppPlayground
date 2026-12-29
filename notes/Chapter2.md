@@ -27,15 +27,15 @@
         - Defines a functions that *SHOULD* be there
         ``` cpp        
         #include <iostream>
-
+        
         // A Forward Declaration
         int add(x, y);
-
+        
         int main() {
             // No Compiler Error, even though add(x, y) hasn't been defined yet
             std::cout << add(1, 2) << "\n";
         }
-
+        
         // Real Function definition
         int add(x, y) {
             return x + y;
